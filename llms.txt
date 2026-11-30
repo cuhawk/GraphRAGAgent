@@ -1,0 +1,29 @@
+# NexusGraph (GraphRAGAgent)
+
+> Hierarchy-aware GraphRAG + Knowledge Graph Agent combining RDF/SPARQL, typed SQL, hybrid BM25/dense RRF, token-level late interaction, and structural document-hierarchy retrieval with verifiable citations and traces.
+
+## Quick Start
+
+- Install: `uv sync --extra dev`
+- Run 4-way document-hierarchy ablation:
+  `uv run doc-hierarchy-bench --csv benchmarks/doc_hierarchy_ablation.csv --json benchmarks/doc_hierarchy_ablation.json`
+  (or `uv run python -m benchmarks.run_doc_hierarchy_ablation`)
+- Bootstrap synthetic corpus: `uv run nexusgraph bootstrap`
+- Run existing 3-way retrieval ablation: `uv run python -m benchmarks.run_ablation`
+- Run full agent evaluation: `uv run python -m evals.run`
+- Run unit test suite: `uv run pytest -m "not integration" -q`
+
+## Core Modules
+
+- `src/nexusgraph/ingestion/chunking.py`: Hierarchy-preserving Markdown/HTML/CSV chunker retaining full `H1 > H2 > H3` breadcrumbs, repeating table headers across continuations, and keeping rows atomic.
+- `src/nexusgraph/retrieval/service.py` & `context.py`: Dense + BM25 Reciprocal Rank Fusion, token-level late interaction reranking, and budget-aware context packing with provenance citations.
+- `src/nexusgraph/retrieval/doc_hierarchy_bench.py`: Offline 4-way retrieval ablation (`flat_fixed_512` vs `flat_markdown_h2` [docling#1023] vs `hierarchy_breadcrumb_chunks` [docling#287] vs `hierarchy_plus_hybrid_graph`) over 6 technical specs / 54 sections / 48 hierarchical queries with 2,000-resample bootstrap 95% CIs.
+- `src/nexusgraph/agent/orchestrator.py`: Multi-tool GraphRAG planner, evidence ledger, and citation-verified synthesizer.
+- `src/nexusgraph/mcp_server/server.py`: Read-only Model Context Protocol server exposing document, SPARQL, and structured tools.
+
+## Measured Benchmarks
+
+- `benchmarks/doc_hierarchy_ablation.csv` & `benchmarks/doc_hierarchy_ablation.json`: 4-way document-hierarchy ablation results with 95% bootstrap CIs and median/p95 latencies.
+- `assets/doc_hierarchy_ablation.png`: Dark-mode comparison chart of Recall@5, MRR@10, nDCG@10, and Section-Attribution Accuracy.
+- `benchmarks/RESULTS.md`: 3-way synthetic diagnostic ablation (Dense-only 0.8687 -> Hybrid RRF 0.9242 -> Hybrid RRF + Reranker 0.9848 MRR@10, 1.0000 Recall@5).
+- `evals/results/report.md`: Full 60-query agent evaluation report.

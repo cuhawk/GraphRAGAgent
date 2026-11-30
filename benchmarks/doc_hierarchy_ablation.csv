@@ -1,0 +1,5 @@
+strategy,queries,chunks_indexed,recall_at_5,recall_at_5_ci_low,recall_at_5_ci_high,mrr_at_10,mrr_at_10_ci_low,mrr_at_10_ci_high,ndcg_at_10,ndcg_at_10_ci_low,ndcg_at_10_ci_high,section_attribution_acc,section_attribution_ci_low,section_attribution_ci_high,median_latency_ms,p95_latency_ms
+flat_fixed_512,48,100,0.5208,0.375,0.6458,0.405,0.2954,0.5217,0.4762,0.364,0.5916,0.1458,0.0625,0.25,0.3023,0.3832
+flat_markdown_h2,48,168,0.75,0.625,0.875,0.4269,0.331,0.5323,0.5176,0.4173,0.613,0.0,0.0,0.0,5.2683,7.8033
+hierarchy_breadcrumb_chunks,48,168,0.9583,0.8958,1.0,0.8698,0.7917,0.941,0.902,0.8408,0.9569,0.7917,0.6667,0.8958,10.021,13.5793
+hierarchy_plus_hybrid_graph,48,168,1.0,1.0,1.0,0.9167,0.8542,0.9688,0.9378,0.8917,0.9769,0.8542,0.75,0.9583,21.2951,28.8732

@@ -4,7 +4,34 @@
 executing tool calls across an RDF knowledge graph (SPARQL), PostgreSQL-style
 structured tables (typed SQL) and hybrid vector/lexical document retrieval, then
 returns a grounded answer where **every claim carries machine-checkable
-citations** and every run produces an inspectable trace.
+citations** and every run produces an inspectable trace. ([`llms.txt`](llms.txt))
+
+## 4-Way Document Hierarchy Ablation (`doc-hierarchy-bench`)
+
+Flattening headings during PDF/Markdown extraction (`docling#1023`) destroys parent-section scope and collapses disambiguation across sibling subsections and repeated table schemas. NexusGraph preserves full `H1 > H2 > H3 > Table` breadcrumbs (`docling#287`), repeats table headers on continuation chunks, and traverses explicit cross-section links over a structural section graph.
+
+Measured offline on **6 technical specifications · 54 `H1 > H2 > H3` sections · 48 hierarchical queries** (12 scoped subsection, 12 nested continuation-table, 12 deep 3-level breadcrumb, 12 cross-section dependency; 2,000-resample bootstrap 95% CIs):
+
+| Strategy | Recall@5 (95% CI) | MRR@10 (95% CI) | nDCG@10 (95% CI) | Section-Attribution Acc (95% CI) | Median Latency |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `flat_fixed_512` | 0.5208 [0.375, 0.646] | 0.4050 [0.295, 0.522] | 0.4762 [0.364, 0.592] | 0.1458 [0.062, 0.250] | 0.30 ms |
+| `flat_markdown_h2` | 0.7500 [0.625, 0.875] | 0.4269 [0.331, 0.532] | 0.5176 [0.417, 0.613] | 0.0000 [0.000, 0.000] | 5.27 ms |
+| `hierarchy_breadcrumb_chunks` | 0.9583 [0.896, 1.000] | 0.8698 [0.792, 0.941] | 0.9020 [0.841, 0.957] | 0.7917 [0.667, 0.896] | 10.02 ms |
+| **`hierarchy_plus_hybrid_graph`** | **1.0000 [1.000, 1.000]** | **0.9167 [0.854, 0.969]** | **0.9378 [0.892, 0.977]** | **0.8542 [0.750, 0.958]** | **21.30 ms** |
+
+![NexusGraph 4-way document-hierarchy retrieval ablation](assets/doc_hierarchy_ablation.png)
+
+Reproduce in 10 seconds (zero API keys, deterministic):
+
+```bash
+uv sync --extra dev
+uv run doc-hierarchy-bench --csv benchmarks/doc_hierarchy_ablation.csv --json benchmarks/doc_hierarchy_ablation.json
+# or: uv run python -m benchmarks.run_doc_hierarchy_ablation
+```
+
+Full measured artifacts: [`benchmarks/doc_hierarchy_ablation.csv`](benchmarks/doc_hierarchy_ablation.csv) · [`benchmarks/doc_hierarchy_ablation.json`](benchmarks/doc_hierarchy_ablation.json).
+
+---
 
 > **All bundled data is synthetic.** The corpus is generated at seed 42 by an
 > explicit generator (`src/nexusgraph/synth/`) — a fictional life-sciences

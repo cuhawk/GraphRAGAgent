@@ -47,6 +47,7 @@ dev = [
 
 [project.scripts]
 nexusgraph = "nexusgraph.cli:main"
+doc-hierarchy-bench = "nexusgraph.retrieval.doc_hierarchy_bench:main"
 
 [project.urls]
 Homepage = "https://github.com/nexusgraph/nexusgraph"

@@ -1,0 +1,208 @@
+{
+  "schema_version": "doc-hierarchy-bench/v1",
+  "documents": 6,
+  "sections": 54,
+  "queries": 48,
+  "bootstrap_resamples": 2000,
+  "seed": 42,
+  "results": [
+    {
+      "strategy": "flat_fixed_512",
+      "queries": 48,
+      "chunks_indexed": 100,
+      "recall_at_5": 0.5208,
+      "recall_at_5_ci_low": 0.375,
+      "recall_at_5_ci_high": 0.6458,
+      "mrr_at_10": 0.405,
+      "mrr_at_10_ci_low": 0.2954,
+      "mrr_at_10_ci_high": 0.5217,
+      "ndcg_at_10": 0.4762,
+      "ndcg_at_10_ci_low": 0.364,
+      "ndcg_at_10_ci_high": 0.5916,
+      "section_attribution_acc": 0.1458,
+      "section_attribution_ci_low": 0.0625,
+      "section_attribution_ci_high": 0.25,
+      "median_latency_ms": 0.3023,
+      "p95_latency_ms": 0.3832
+    },
+    {
+      "strategy": "flat_markdown_h2",
+      "queries": 48,
+      "chunks_indexed": 168,
+      "recall_at_5": 0.75,
+      "recall_at_5_ci_low": 0.625,
+      "recall_at_5_ci_high": 0.875,
+      "mrr_at_10": 0.4269,
+      "mrr_at_10_ci_low": 0.331,
+      "mrr_at_10_ci_high": 0.5323,
+      "ndcg_at_10": 0.5176,
+      "ndcg_at_10_ci_low": 0.4173,
+      "ndcg_at_10_ci_high": 0.613,
+      "section_attribution_acc": 0.0,
+      "section_attribution_ci_low": 0.0,
+      "section_attribution_ci_high": 0.0,
+      "median_latency_ms": 5.2683,
+      "p95_latency_ms": 7.8033
+    },
+    {
+      "strategy": "hierarchy_breadcrumb_chunks",
+      "queries": 48,
+      "chunks_indexed": 168,
+      "recall_at_5": 0.9583,
+      "recall_at_5_ci_low": 0.8958,
+      "recall_at_5_ci_high": 1.0,
+      "mrr_at_10": 0.8698,
+      "mrr_at_10_ci_low": 0.7917,
+      "mrr_at_10_ci_high": 0.941,
+      "ndcg_at_10": 0.902,
+      "ndcg_at_10_ci_low": 0.8408,
+      "ndcg_at_10_ci_high": 0.9569,
+      "section_attribution_acc": 0.7917,
+      "section_attribution_ci_low": 0.6667,
+      "section_attribution_ci_high": 0.8958,
+      "median_latency_ms": 10.021,
+      "p95_latency_ms": 13.5793
+    },
+    {
+      "strategy": "hierarchy_plus_hybrid_graph",
+      "queries": 48,
+      "chunks_indexed": 168,
+      "recall_at_5": 1.0,
+      "recall_at_5_ci_low": 1.0,
+      "recall_at_5_ci_high": 1.0,
+      "mrr_at_10": 0.9167,
+      "mrr_at_10_ci_low": 0.8542,
+      "mrr_at_10_ci_high": 0.9688,
+      "ndcg_at_10": 0.9378,
+      "ndcg_at_10_ci_low": 0.8917,
+      "ndcg_at_10_ci_high": 0.9769,
+      "section_attribution_acc": 0.8542,
+      "section_attribution_ci_low": 0.75,
+      "section_attribution_ci_high": 0.9583,
+      "median_latency_ms": 21.2951,
+      "p95_latency_ms": 28.8732
+    }
+  ],
+  "by_category": {
+    "flat_fixed_512": {
+      "cross_section_dependency": {
+        "queries": 12.0,
+        "recall_at_5": 0.5,
+        "mrr_at_10": 0.3286,
+        "ndcg_at_10": 0.4085,
+        "section_attribution_acc": 0.0833
+      },
+      "deep_breadcrumb_disambiguation": {
+        "queries": 12.0,
+        "recall_at_5": 0.3333,
+        "mrr_at_10": 0.2191,
+        "ndcg_at_10": 0.3223,
+        "section_attribution_acc": 0.0833
+      },
+      "nested_table_lookup": {
+        "queries": 12.0,
+        "recall_at_5": 0.5833,
+        "mrr_at_10": 0.3917,
+        "ndcg_at_10": 0.4775,
+        "section_attribution_acc": 0.0833
+      },
+      "scoped_subsection": {
+        "queries": 12.0,
+        "recall_at_5": 0.6667,
+        "mrr_at_10": 0.6806,
+        "ndcg_at_10": 0.6964,
+        "section_attribution_acc": 0.3333
+      }
+    },
+    "flat_markdown_h2": {
+      "cross_section_dependency": {
+        "queries": 12.0,
+        "recall_at_5": 0.25,
+        "mrr_at_10": 0.1,
+        "ndcg_at_10": 0.1374,
+        "section_attribution_acc": 0.0
+      },
+      "deep_breadcrumb_disambiguation": {
+        "queries": 12.0,
+        "recall_at_5": 0.9167,
+        "mrr_at_10": 0.35,
+        "ndcg_at_10": 0.4919,
+        "section_attribution_acc": 0.0
+      },
+      "nested_table_lookup": {
+        "queries": 12.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.9028,
+        "ndcg_at_10": 0.9276,
+        "section_attribution_acc": 0.0
+      },
+      "scoped_subsection": {
+        "queries": 12.0,
+        "recall_at_5": 0.8333,
+        "mrr_at_10": 0.355,
+        "ndcg_at_10": 0.5135,
+        "section_attribution_acc": 0.0
+      }
+    },
+    "hierarchy_breadcrumb_chunks": {
+      "cross_section_dependency": {
+        "queries": 12.0,
+        "recall_at_5": 0.8333,
+        "mrr_at_10": 0.4792,
+        "ndcg_at_10": 0.6081,
+        "section_attribution_acc": 0.1667
+      },
+      "deep_breadcrumb_disambiguation": {
+        "queries": 12.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "section_attribution_acc": 1.0
+      },
+      "nested_table_lookup": {
+        "queries": 12.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "section_attribution_acc": 1.0
+      },
+      "scoped_subsection": {
+        "queries": 12.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "section_attribution_acc": 1.0
+      }
+    },
+    "hierarchy_plus_hybrid_graph": {
+      "cross_section_dependency": {
+        "queries": 12.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.7917,
+        "ndcg_at_10": 0.8436,
+        "section_attribution_acc": 0.6667
+      },
+      "deep_breadcrumb_disambiguation": {
+        "queries": 12.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.9167,
+        "ndcg_at_10": 0.9385,
+        "section_attribution_acc": 0.8333
+      },
+      "nested_table_lookup": {
+        "queries": 12.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 0.9583,
+        "ndcg_at_10": 0.9692,
+        "section_attribution_acc": 0.9167
+      },
+      "scoped_subsection": {
+        "queries": 12.0,
+        "recall_at_5": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0,
+        "section_attribution_acc": 1.0
+      }
+    }
+  }
+}
